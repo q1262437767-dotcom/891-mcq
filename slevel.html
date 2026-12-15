@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f6feb">
+<title>891 S级考前重点</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1d2330;--mut:#5d6675;--line:#dde1e7;--pri:#1f6feb;--pri2:#e8f0fe;--ok:#1a7f37;--okb:#dafbe1;--warn:#9a6700;--warnb:#fff8c5;--sh:0 1px 3px rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c24;--fg:#e6e9ef;--mut:#9aa4b2;--line:#2c323d;--pri:#4c8dff;--pri2:#1a2740;--ok:#3fb950;--okb:#12301c;--warn:#d29922;--warnb:#32290f;--sh:none}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:hidden}
+.wrap{max-width:820px;margin:0 auto;padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+header h1{font-size:19px;margin:0;flex:1}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:7px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--fg);text-decoration:none;font:inherit;font-size:14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);overflow-wrap:anywhere}
+.mut{font-size:13px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 0}
+.stat{background:var(--bg);border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:19px;line-height:1.2}.stat span{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.notice{border-left:4px solid var(--pri);background:var(--pri2);padding:10px 12px;border-radius:8px;font-size:13px}.notice strong{color:var(--pri)}
+.tools{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+.search{display:block;width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+.row{display:flex;gap:8px;margin-top:8px}
+select{flex:1;min-width:0;min-height:44px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.tabs button{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px;font-weight:700}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.count{font-size:13px;font-weight:700;color:var(--mut);padding:8px 2px}
+.group{margin:0 0 12px}
+.group>summary{list-style:none;cursor:pointer;font-weight:800;padding:11px 13px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.group>summary::-webkit-details-marker,.item>summary::-webkit-details-marker{display:none}
+.group>summary:after{content:"＋";float:right;color:var(--pri)}.group[open]>summary:after{content:"−"}
+.group-list{padding-top:7px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 7px;overflow:hidden}
+.item>summary{list-style:none;display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:11px 12px}
+.item>summary:before{content:"＋";flex:none;color:var(--pri);font-weight:800}.item[open]>summary:before{content:"−"}
+.item-title{flex:1;min-width:0;font-weight:700;line-height:1.4}
+.badge{flex:none;font-size:11px;line-height:1.5;padding:2px 7px;border-radius:999px;background:var(--pri2);color:var(--pri);font-weight:800}
+.badge.repeat{background:var(--okb);color:var(--ok)}.badge.recall{background:var(--warnb);color:var(--warn)}
+.item-body{padding:0 13px 13px 32px;color:var(--fg);font-size:14px;line-height:1.65}
+.item-body p{margin:0 0 6px}.item-body p:last-child{margin-bottom:0}.item-body .hint{color:var(--mut);font-size:12px}
+.katex{font-size:1.02em}.math{overflow-x:auto;max-width:100%;vertical-align:middle}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 75%,transparent)}
+.dock .in{max-width:820px;margin:0 auto}.dock a{display:flex;background:var(--pri);border-color:var(--pri);color:#fff}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}header h1{font-size:17px}.wrap{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="btn" href="./index.html" aria-label="返回891刷题器">← 返回</a>
+  <h1>891 S级考前重点</h1>
+</header>
+<section class="card">
+  <div class="notice"><strong>怎么用：</strong>先只看标题，闭卷说出公式含义或答案骨架，再展开核对。S级是本项目的考前优先级，不是官方命题等级；2026R为回忆版线索，不等于官方真题。</div>
+  <div class="stats" aria-label="内容数量">
+    <div class="stat"><b>15</b><span>大气公式</span></div>
+    <div class="stat"><b>30</b><span>大气知识点</span></div>
+    <div class="stat"><b>5</b><span>环境公式</span></div>
+    <div class="stat"><b>20</b><span>环境知识点</span></div>
+  </div>
+</section>
+<div class="tools">
+  <input class="search" id="search" type="search" placeholder="搜公式、概念或关键词" aria-label="搜索S级重点">
+  <div class="row">
+    <select id="subject" aria-label="按教材筛选">
+      <option value="all">两本书</option><option value="大气">大气科学概论</option><option value="环境">环境科学概论</option>
+    </select>
+    <button class="btn" id="toggleAll" type="button">全部展开</button>
+  </div>
+  <div class="tabs" role="group" aria-label="按内容筛选">
+    <button type="button" class="on" data-kind="all">全部</button>
+    <button type="button" data-kind="公式">公式</button>
+    <button type="button" data-kind="知识点">知识点</button>
+  </div>
+</div>
+<div class="count" id="count" aria-live="polite"></div>
+<main id="results"></main>
+<div class="card mut">证据说明：23＝本地2023整理题；26R＝未经官方核实的2026回忆版；23+26R＝两份材料出现同类考点；核心/教材主干＝跨题基础或教材主干，尚无本地直接题面证明。</div>
+</div>
+<div class="dock"><div class="in"><a class="btn" href="./index.html">回到891刷题</a></div></div>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="slevel-data.js"></script>
+<script src="slevel-page.js"></script>
+</body>
+</html>
+

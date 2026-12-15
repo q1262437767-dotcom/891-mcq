@@ -80,7 +80,7 @@ body.answering #view{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-s
 .topbar{position:sticky;top:0;z-index:8;background:var(--bg)}
 .modenav{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 0 8px}
 .modenav button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:14px;font-weight:700;padding:6px 2px;line-height:1.25}
-@media (min-width:720px){.modenav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:720px){.modenav{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .modenav button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .ref-note{margin:0 2px 10px;font-size:13px;line-height:1.55;color:var(--mut)}
 .ref-tools{position:sticky;top:var(--topbar-h,96px);z-index:7;background:var(--bg);padding:2px 0 8px}
@@ -173,6 +173,7 @@ a.ref-a{color:var(--pri);font-weight:700}
 <button type="button" id="navConcept">知识点大全</button>
 <button type="button" id="navExercise">课后题解答</button>
 <button type="button" id="navPapers">模拟卷</button>
+<button type="button" id="navSlevel">S级必背</button>
 </nav>
 </div>
 <div id="acct" class="acct">
@@ -312,6 +313,7 @@ document.getElementById('navFormula').addEventListener('click',function(){openRe
 document.getElementById('navConcept').addEventListener('click',function(){openRef('concept');});
 document.getElementById('navExercise').addEventListener('click',function(){openExercise();});
 document.getElementById('navPapers').addEventListener('click',function(){openPapers();});
+document.getElementById('navSlevel').addEventListener('click',function(){window.location.href='slevel.html';});
 function top(){window.scrollTo(0,0);}
 // ---------- HOME ----------
 function home(){
