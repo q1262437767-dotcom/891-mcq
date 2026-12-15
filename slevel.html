@@ -56,12 +56,12 @@ select{flex:1;min-width:0;min-height:44px;padding:7px 9px;border:1px solid var(-
   <h1>891 S级考前重点</h1>
 </header>
 <section class="card">
-  <div class="notice"><strong>怎么用：</strong>先只看标题，闭卷说出公式含义或答案骨架，再展开核对。S级是本项目的考前优先级，不是官方命题等级；2026R为回忆版线索，不等于官方真题。</div>
+  <div class="notice"><strong>怎么用：</strong>这页汇总现有公式大全和知识点大全中重标为S级的内容；这些条目均从原A类中筛出。S级是本项目内部考前优先级，不是官方等级或考频保证。</div>
   <div class="stats" aria-label="内容数量">
-    <div class="stat"><b>15</b><span>大气公式</span></div>
-    <div class="stat"><b>30</b><span>大气知识点</span></div>
-    <div class="stat"><b>5</b><span>环境公式</span></div>
-    <div class="stat"><b>20</b><span>环境知识点</span></div>
+    <div class="stat"><b id="stat-atmos-formula">15</b><span>大气公式</span></div>
+    <div class="stat"><b id="stat-atmos-concept">30</b><span>大气知识点</span></div>
+    <div class="stat"><b id="stat-env-formula">5</b><span>环境公式</span></div>
+    <div class="stat"><b id="stat-env-concept">20</b><span>环境知识点</span></div>
   </div>
 </section>
 <div class="tools">
@@ -80,12 +80,11 @@ select{flex:1;min-width:0;min-height:44px;padding:7px 9px;border:1px solid var(-
 </div>
 <div class="count" id="count" aria-live="polite"></div>
 <main id="results"></main>
-<div class="card mut">证据说明：23＝本地2023整理题；26R＝未经官方核实的2026回忆版；23+26R＝两份材料出现同类考点；核心/教材主干＝跨题基础或教材主干，尚无本地直接题面证明。</div>
+<div class="card mut">等级说明：S级项目是把原A类中的考前优先项重新标出；其余A、B、C等级及详细定义、符号、适用条件请在上方的公式大全和知识点大全中查看。S级不代表官方考频预测。</div>
 </div>
 <div class="dock"><div class="in"><a class="btn" href="./index.html">回到891刷题</a></div></div>
 <script src="vendor/katex/katex.min.js"></script>
-<script src="slevel-data.js"></script>
-<script src="slevel-page.js"></script>
+<script src="slevel-page.js?v=20261215-s1"></script>
 </body>
 </html>
 

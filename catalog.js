@@ -3,8 +3,8 @@
 (function(){
 'use strict';
 var state={
-  formula:{part:'all',chapter:'all',levels:{A:true,B:true,C:true},q:''},
-  concept:{part:'all',chapter:'all',levels:{A:true,B:true,C:true},q:''}
+  formula:{part:'all',chapter:'all',levels:{S:true,A:true,B:true,C:true},q:''},
+  concept:{part:'all',chapter:'all',levels:{S:true,A:true,B:true,C:true},q:''}
 };
 var token=0;
 var pending=null;
@@ -27,7 +27,7 @@ function esc(s){
 function partName(p){return p==='atmos'?'大气':p==='env'?'环境':String(p);}
 function itemsOf(data,kind){return kind==='concept'?data.concepts:data.formulas;}
 function tally(items){
-  var o={n:items.length,atmos:0,env:0,A:0,B:0,C:0};
+  var o={n:items.length,atmos:0,env:0,S:0,A:0,B:0,C:0};
   items.forEach(function(it){
     if(o[it.part]!=null) o[it.part]++;
     if(o[it.level]!=null) o[it.level]++;
@@ -57,7 +57,7 @@ function haystack(it,kind){
   return [it.id,(it.aliases||[]).join(' '),it.title,fx].join('\n');
 }
 function selectedLevels(st){
-  return ['A','B','C'].filter(function(lv){return st.levels[lv];});
+  return ['S','A','B','C'].filter(function(lv){return st.levels[lv];});
 }
 function filtered(data,kind){
   var st=state[kind];
@@ -142,7 +142,7 @@ function renderList(data,kind){
   var name=kind==='concept'?'知识点大全':'公式大全';
   count.textContent=name+' · 当前 '+got.length+' / '+all.length+' '+unit;
   var st=state[kind];
-  var onlyC=!!(st.levels.C&&!st.levels.A&&!st.levels.B);
+  var onlyC=!!(st.levels.C&&!st.levels.S&&!st.levels.A&&!st.levels.B);
   if(!got.length){
     if(kind==='formula'&&onlyC){
       list.innerHTML='<div class="card mut" id="refEmpty">公式没有 C 级，当前没有条目。</div>';
@@ -154,15 +154,15 @@ function renderList(data,kind){
   list.innerHTML=got.map(kind==='concept'?conceptCard:formulaCard).join('');
 }
 function legendHtml(kind){
-  if(kind==='concept') return 'A 先背 · B 重点理解 · C 查漏。可多选。';
-  return 'A 写出主式并会基本应用 · B 理解识别或给式应用 · <span class="nobr">无 C 级</span>。可多选。';
+  if(kind==='concept') return 'S 考前必背（从原A中重标） · A 先背 · B 重点理解 · C 查漏。可多选。';
+  return 'S 考前核心（从原A中重标） · A 写出主式并会基本应用 · B 理解识别或给式应用 · <span class="nobr">无 C 级</span>。可多选。';
 }
 function shell(data,kind){
   var all=tally(itemsOf(data,kind));
   var note=data.meta&&data.meta.note?data.meta.note:'';
   var lib=kind==='concept'
-    ?('全库 '+all.n+' 条：大气 '+all.atmos+'，环境 '+all.env+'；A '+all.A+'，B '+all.B+'，C '+all.C)
-    :('全库 '+all.n+' 组：大气 '+all.atmos+'，环境 '+all.env+'；A '+all.A+'，B '+all.B+'，无 C 级');
+    ?('全库 '+all.n+' 条：大气 '+all.atmos+'，环境 '+all.env+'；S '+all.S+'，A '+all.A+'，B '+all.B+'，C '+all.C)
+    :('全库 '+all.n+' 组：大气 '+all.atmos+'，环境 '+all.env+'；S '+all.S+'，A '+all.A+'，B '+all.B+'，无 C 级');
   var st=state[kind];
   var ph=kind==='concept'?'编号、标题、关键词或定义':'编号、标题或公式';
   function partBtn(val,label){
@@ -174,8 +174,8 @@ function shell(data,kind){
     return '<button type="button" data-lv="'+lv+'" class="'+lv+(on?' on':'')+'" aria-pressed="'+(on?'true':'false')+'">'+label+'</button>';
   }
   var lvLabels=kind==='concept'
-    ?{A:'A 先背',B:'B 重点理解',C:'C 查漏'}
-    :{A:'A',B:'B',C:'C'};
+    ?{S:'S 考前必背',A:'A 先背',B:'B 重点理解',C:'C 查漏'}
+    :{S:'S 考前核心',A:'A',B:'B',C:'C'};
   return '<p class="ref-note" id="refNote">'+esc(note)+'</p>'+
     '<div class="mut" id="refAll">'+esc(lib)+'</div>'+
     '<div class="ref-tools">'+
@@ -184,7 +184,7 @@ function shell(data,kind){
       '<label class="mut ref-lab" for="refChap">章节</label>'+
       '<select id="refChap"></select>'+
       '<div class="mut ref-lab" id="refLvLegend">'+legendHtml(kind)+'</div>'+
-      '<div class="seg lvs" role="group" aria-label="重要级">'+lvBtn('A',lvLabels.A)+lvBtn('B',lvLabels.B)+lvBtn('C',lvLabels.C)+'</div>'+
+      '<div class="seg lvs" role="group" aria-label="重要级">'+lvBtn('S',lvLabels.S)+lvBtn('A',lvLabels.A)+lvBtn('B',lvLabels.B)+lvBtn('C',lvLabels.C)+'</div>'+
     '</div>'+
     '<input id="refQ" type="search" aria-label="搜索" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+esc(ph)+'" value="'+esc(st.q)+'">'+
     '<div id="refList"></div>';
