@@ -5,7 +5,7 @@ var results=document.getElementById('results'),search=document.getElementById('s
 var buttons=Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
 var activeKind='all',allOpen=false;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function rich(s){return esc(s).replace(/\\\(([\s\S]*?)\\\)/g,function(_,tex){try{return '<span class="math">'+katex.renderToString(tex,{throwOnError:false,strict:"ignore"})+'</span>';}catch(e){return '<code>'+esc(tex)+'</code>';}});}
+function rich(s){return String(s).split(/\\\(([\s\S]*?)\\\)/g).map(function(part,i){if(i%2===0)return esc(part);try{return '<span class="math">'+katex.renderToString(part,{throwOnError:false,strict:"ignore"})+'</span>';}catch(e){return '<code>'+esc(part)+'</code>';}}).join('');}
 function badgeClass(tag){if(tag==='23+26R'||tag==='23')return 'badge repeat';if(tag==='26R')return 'badge recall';return 'badge';}
 function render(){
  var q=search.value.trim().toLowerCase(),sub=subject.value;
